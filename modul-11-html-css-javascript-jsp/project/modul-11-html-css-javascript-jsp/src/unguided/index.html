@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hasil Eksperimen Model</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <p class="eyebrow">Laporan Eksperimen</p>
+        <h1>Hasil Eksperimen Model</h1>
+        <h2>Perbandingan Model Klasifikasi</h2>
+      </header>
+
+      <section class="panel" aria-labelledby="table-title">
+        <h3 id="table-title">Metrik Evaluasi</h3>
+        <div class="table-scroll">
+          <table>
+            <caption>
+              Perbandingan akurasi, presisi, dan recall dari tiga model
+              klasifikasi.
+            </caption>
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Model</th>
+                <th colspan="3" scope="colgroup">Metrik Evaluasi (%)</th>
+              </tr>
+              <tr>
+                <th scope="col">Akurasi</th>
+                <th scope="col">Presisi</th>
+                <th scope="col">Recall</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Logistic Regression</th>
+                <td>82</td>
+                <td>80</td>
+                <td>78</td>
+              </tr>
+              <tr>
+                <th scope="row">Decision Tree</th>
+                <td>85</td>
+                <td>83</td>
+                <td>84</td>
+              </tr>
+              <tr id="random-forest">
+                <th scope="row">Random Forest</th>
+                <td>91</td>
+                <td>90</td>
+                <td>89</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel summary" aria-labelledby="summary-title">
+        <h3 id="summary-title">Kesimpulan</h3>
+        <ul>
+          <li>
+            Model dengan akurasi <em class="best-word">terbaik</em> adalah
+            Random Forest dengan nilai 91%.
+          </li>
+          <li>Recall terendah diperoleh Logistic Regression, yaitu 78%.</li>
+        </ul>
+        <p id="average-result" class="result" aria-live="polite"></p>
+        <p id="best-model-result" class="result" aria-live="polite"></p>
+      </section>
+
+      <p class="resource-link">
+        Dokumentasi:
+        <a
+          href="https://scikit-learn.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          >scikit-learn</a
+        >
+      </p>
+
+      <section class="panel form-panel" aria-labelledby="search-title">
+        <h3 id="search-title">Cari Model</h3>
+        <form action="#" method="POST">
+          <div class="field">
+            <label for="model-name">Nama model</label>
+            <input
+              type="text"
+              id="model-name"
+              name="model"
+              placeholder="Contoh: Random Forest"
+            />
+          </div>
+
+          <fieldset class="field">
+            <legend>Pilih metrik</legend>
+            <div class="radio-options">
+              <label
+                ><input type="radio" name="metric" value="accuracy" />
+                Akurasi</label
+              >
+              <label
+                ><input type="radio" name="metric" value="precision" />
+                Presisi</label
+              >
+              <label
+                ><input type="radio" name="metric" value="recall" />
+                Recall</label
+              >
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="data-type">Jenis data</label>
+            <select id="data-type" name="data-type">
+              <option value="training">Training</option>
+              <option value="validation">Validasi</option>
+              <option value="testing" selected>Testing</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button-secondary" type="reset">Reset</button>
+            <button class="button button-primary" type="submit">Kirim</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      const accuracyValues = [82, 85, 91];
+
+      function calculateAverage(values) {
+        let total = 0;
+        for (let index = 0; index < values.length; index += 1) {
+          total += values[index];
+        }
+        return total / values.length;
+      }
+
+      const averageAccuracy = calculateAverage(accuracyValues);
+      document.getElementById("average-result").textContent =
+        `Rata-rata akurasi: ${averageAccuracy.toFixed(2)}%.`;
+
+      const bestModel = {
+        name: "Random Forest",
+        accuracy: 91,
+      };
+      document.getElementById("best-model-result").textContent =
+        `Model dengan akurasi terbaik: ${bestModel.name} (${bestModel.accuracy}%).`;
+    </script>
+  </body>
+</html>

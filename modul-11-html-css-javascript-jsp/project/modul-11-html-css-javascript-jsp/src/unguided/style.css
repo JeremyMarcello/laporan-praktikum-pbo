@@ -1,0 +1,238 @@
+:root {
+    color-scheme: light;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #172b3b;
+    background: #f2f6f8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    background: #f2f6f8;
+}
+
+.container {
+    width: min(900px, calc(100% - 32px));
+    margin: 40px auto 64px;
+}
+
+.page-header {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: #23736d;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 0;
+    color: #143247;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    line-height: 1.1;
+}
+
+.page-header h2 {
+    margin: 12px 0 0;
+    color: #527080;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.panel {
+    margin-top: 18px;
+    padding: 24px;
+    border: 1px solid #dce6ea;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(23 43 59 / 5%);
+}
+
+.panel h3 {
+    margin: 0 0 16px;
+    color: #143247;
+    font-size: 1.15rem;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+caption {
+    padding: 0 0 12px;
+    color: #637b88;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 13px 16px;
+    border: 1px solid #dce6ea;
+}
+
+thead tr:first-child {
+    background: #194c60;
+    color: #fff;
+}
+
+thead tr:nth-child(2) {
+    background: #d8ece9;
+    color: #173f4c;
+}
+
+tbody tr:nth-child(even) {
+    background: #f7fafb;
+}
+
+tbody td {
+    text-align: center;
+}
+
+#random-forest {
+    background: #e3f5e9;
+    font-weight: 700;
+}
+
+.summary ul {
+    margin: 0;
+    padding-left: 22px;
+    line-height: 1.8;
+}
+
+.best-word {
+    display: inline;
+    padding: 0 3px;
+    background: #fff0a6;
+    font-style: italic;
+}
+
+.result {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border-left: 3px solid #23736d;
+    border-radius: 4px;
+    background: #edf7f5;
+}
+
+.resource-link {
+    margin: 18px 2px;
+    color: #527080;
+}
+
+a {
+    color: #176c84;
+    font-weight: 650;
+}
+
+.form-panel {
+    background: #f7f8f8;
+}
+
+form {
+    display: grid;
+    gap: 18px;
+}
+
+.field {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.field > label,
+.field legend {
+    color: #294c5d;
+    font-weight: 650;
+}
+
+input[type="text"],
+select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #b9cbd2;
+    border-radius: 8px;
+    background: #fff;
+    color: #172b3b;
+    font: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #73bcb1;
+    outline-offset: 2px;
+}
+
+.radio-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.radio-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.button {
+    min-height: 42px;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.button-secondary {
+    background: #e3eaed;
+    color: #294c5d;
+}
+
+.button-primary {
+    background: #176c70;
+    color: #fff;
+}
+
+@media (max-width: 560px) {
+    .container {
+        width: min(100% - 20px, 900px);
+        margin-top: 24px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    th,
+    td {
+        padding: 11px 10px;
+    }
+}
